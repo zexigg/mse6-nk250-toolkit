@@ -1,0 +1,21 @@
+{
+  "dotnet_official_page": "https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net48-offline-installer",
+  "dotnet_download": "https://go.microsoft.com/fwlink/?linkid=2088631",
+  "dotnet_resolved_url": "https://download.microsoft.com/download/f/3/a/f3a6af84-da23-40a5-8d1c-49cc10c8e76f/NDP48-x86-x64-AllOS-ENU.exe",
+  "dotnet_sha256": "0a3a390c47e639d0f7fc65b21195fee6b7f65b066f80f70c60fab191d14b7e40",
+  "dotnet_bytes": 121346568,
+  "scanmatik_source": "Scanmatik_2.21.22_Setup.exe",
+  "scanmatik_sha256": "1b9ef21bd91feaa9dbf1bfb6ddd109182b554f034591ae60fef129c658ae00ef",
+  "signatures": [
+    {
+      "Path": "01_运行环境安装包/NET_Framework_4.8_离线安装包.exe",
+      "Status": "Valid",
+      "Signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "Path": "02_SM2驱动安装包/Scanmatik_2.21.22_驱动安装.exe",
+      "Status": "Valid",
+      "Signer": "E=architector@scanmatik.ru, CN=SCANMATIK LLC, O=SCANMATIK LLC, STREET=\"Letnaya street, 18/3\", L=Mytishchi, S=Moskovskaya oblast, C=RU, OID.1.3.6.1.4.1.311.60.2.1.2=Moskovskaya oblast, OID.1.3.6.1.4.1.311.60.2.1.3=RU, SERIALNUMBER=1065029122949, OID.2.5.4.15=Private Organization"
+    }
+  ]
+}

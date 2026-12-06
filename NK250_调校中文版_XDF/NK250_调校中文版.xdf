@@ -1,0 +1,976 @@
+<?xml version='1.0' encoding='utf-8'?>
+<XDFFORMAT version="1.80">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <fileversion>2026.11.24-nk250-tune-1</fileversion>
+    <deftitle>NK250 调校中文版（含放炮/扭矩相关参数）</deftitle>
+    <description>基于“中文研究版”XDF。改动：点火表与喷油修正表转速轴改为 ×64（代码已核实）；新增收油断油门限、限转确认次数、喷油量下限、闭油门点火下限/目标等7项参数；新增分类“★本次调校相关”。注意：TunerPro 不会修复本ECU校验，保存后必须运行 学习练习\检查并修校验.py。</description>
+    <author>OldSkullTuning; edited by Tuniverse.it; 中文离线证据修订</author>
+    <BASEOFFSET offset="0" subtract="0" />
+    <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x180000" regioncolor="0x0" regionflags="0x0" name="Binary File" desc="This region describes the bin file edited by this XDF" />
+    <CATEGORY index="0x0" name="喷油相关（候选）" />
+    <CATEGORY index="0x1" name="Lambda（候选）" />
+    <CATEGORY index="0x2" name="点火相关（候选）" />
+    <CATEGORY index="0x3" name="点火相位（候选）" />
+    <CATEGORY index="0x4" name="最小点火相位（候选）" />
+    <CATEGORY index="0x5" name="风扇（候选）" />
+    <CATEGORY index="0x6" name="怠速（候选）" />
+    <CATEGORY index="0x7" name="节气门（候选）" />
+    <CATEGORY index="0x8" name="温度（候选）" />
+    <CATEGORY index="0x9" name="空气计算（候选）" />
+    <CATEGORY index="0xA" name="特殊功能（候选）" />
+    <CATEGORY index="0xB" name="限转（候选）" />
+    <CATEGORY index="0xC" name="扭矩监控（候选）" />
+    <CATEGORY index="0xD" name="限速（候选）" />
+    <CATEGORY index="0xE" name="爆震（候选）" />
+    <CATEGORY index="0xF" name="加浓（候选）" />
+    <CATEGORY index="0x10" name="Lambda停用（候选）" />
+    <CATEGORY index="0x11" name="已复算静态链（非物理认证）" />
+    <CATEGORY index="0x12" name="★本次调校相关" />
+  </XDFHEADER>
+  <XDFTABLE uniqueid="0x20E1" flags="0x30">
+    <title>点火相位特性表 [1444F5]</title>
+    <description>松油门（闭油门）时用的点火曲线：每行12列相同，只随转速变化。当前程序为原厂值；之前的放炮版改的就是最后两行。 ｜ 原说明：原定义：Ignition advance-angle characteristic map。BIN偏移0x1444F5。Verified限定静态：BDDB2选择与S8输出40008ECE；状态40008B2C/4000A114。实际点火角和线圈映射Candidate。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="4" />
+    <CATEGORYMEM index="1" category="18" />
+    <CATEGORYMEM index="2" category="19" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1444E9" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1444D9" mmedelementsizebits="8" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（×64，已核实）</units>
+      <indexcount>16</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1444F5" mmedelementsizebits="8" mmedrowcount="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>-25.000000</min>
+      <max>60.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2ECC" flags="0x30">
+    <title>最佳点火相位表1 [144357]</title>
+    <description>主点火表（模式A）。大油门高负荷第9–11列影响扭矩；最后一行（约9984rpm）影响限转放炮；CRACKLE版改了9024/9984行的第0–3列（空载小油门哒哒哒）。 ｜ 原说明：原定义：Optimal Ignition advance-angle map 1。BIN偏移0x144357。Verified限定静态：BDDB2选择与S8输出40008ECE；状态40008B2C/4000A114。实际点火角和线圈映射Candidate。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="4" />
+    <CATEGORYMEM index="1" category="18" />
+    <CATEGORYMEM index="2" category="19" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x144F38" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x144ECF" mmedelementsizebits="8" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（×64，已核实）</units>
+      <indexcount>16</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x144357" mmedelementsizebits="8" mmedrowcount="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>-25.000000</min>
+      <max>60.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x13ED" flags="0x30">
+    <title>容积效率表 [1406CE]</title>
+    <description>原定义：Volumetric efficiency。BIN偏移0x1406CE。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1406A8" mmedelementsizebits="16" mmedcolcount="19" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>19</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/4">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x140680" mmedelementsizebits="16" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>hPa（外部参考）</units>
+      <indexcount>20</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/25.6">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1406CE" mmedelementsizebits="16" mmedrowcount="20" mmedcolcount="19" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>%（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>150.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/100">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x5EF5" flags="0x30">
+    <title>最佳点火相位表2 [144417]</title>
+    <description>原定义：Optimal Ignition advance-angle map 2。BIN偏移0x144417。Candidate：本轮BDDB2三路选择不包含此表；没有证明全固件无引用。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1444E9" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x144ECF" mmedelementsizebits="8" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（×64，已核实）</units>
+      <indexcount>16</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x144417" mmedelementsizebits="8" mmedrowcount="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>-25.000000</min>
+      <max>60.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x10FA" flags="0x30">
+    <title>最佳点火相位表3 [1445B5]</title>
+    <description>主点火表（模式B），与表1共用坐标轴，改法与表1相同。 ｜ 原说明：原定义：Optimal Ignition advance-angle map 3。BIN偏移0x1445B5。Verified限定静态：BDDB2选择与S8输出40008ECE；状态40008B2C/4000A114。实际点火角和线圈映射Candidate。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="4" />
+    <CATEGORYMEM index="1" category="18" />
+    <CATEGORYMEM index="2" category="19" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x144F38" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x144ECF" mmedelementsizebits="8" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（×64，已核实）</units>
+      <indexcount>16</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1445B5" mmedelementsizebits="8" mmedrowcount="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>-25.000000</min>
+      <max>60.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2AD1" flags="0x30">
+    <title>计算排气温度表 [1424E6]</title>
+    <description>原定义：Calculated exhaust gas temperature。BIN偏移0x1424E6。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="9" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1424DE" mmedelementsizebits="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>8</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1424D6" mmedelementsizebits="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>8</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*60">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1424E6" mmedelementsizebits="8" mmedrowcount="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>400.000000</min>
+      <max>1400.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="(X*5)-50">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x595F" flags="0x30">
+    <title>温度相关点火修正 [1448E1]</title>
+    <description>原定义：Ignition advance-angle correction by engine and coolant temperature。BIN偏移0x1448E1。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1448D5" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C engine（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="(x*0.75)-48">
+        <VAR id="x" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1448C9" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C coolant（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="(x*0.75)-48">
+        <VAR id="x" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1448E1" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>-10.000000</min>
+      <max>15.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x4C3A" flags="0x30">
+    <title>节气门标准空气流量 [1403EA]</title>
+    <description>原定义：Standardized air mass flow through throttle valve。BIN偏移0x1403EA。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1403D6" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>10</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/4">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1403B6" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Throttle（外部参考）</units>
+      <indexcount>16</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/20.48">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1403EA" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>kg/h（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>500.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/50">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x4A52" flags="0x30">
+    <title>目标节气门开度 [140CA0]</title>
+    <description>原定义：Desired throttle angle。BIN偏移0x140CA0。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x140C8C" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>10</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/4">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x140C6C" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>kg/h（外部参考）</units>
+      <indexcount>16</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/50">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x140CA0" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Throttle（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>100.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/20.48">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x43F3" flags="0x30">
+    <title>部件保护目标Lambda1 [142250]</title>
+    <description>原定义：Nominal Lambda for component protection 1。BIN偏移0x142250。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x142244" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x142238" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>12</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*60">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x142250" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Lambda（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.500000</min>
+      <max>1.300000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x3A8" flags="0x30">
+    <title>部件保护目标Lambda2 [1422FA]</title>
+    <description>原定义：Nominal Lambda for component protection 2。BIN偏移0x1422FA。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1422EE" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1422E2" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>12</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*60">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1422FA" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Lambda（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.500000</min>
+      <max>1.300000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x367B" flags="0x30">
+    <title>节气门位置转换 [141816]</title>
+    <description>原定义：Throttle position sensor。BIN偏移0x141816。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units>% Throttle（外部参考）</units>
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.00" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1417FE" mmedelementsizebits="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Acc（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/655.35">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x141816" mmedelementsizebits="16" mmedrowcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Throttle（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>100.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/655.35">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x3574" flags="0x30">
+    <title>全负荷Lambda曲线 [1431B7]</title>
+    <description>原定义：Lambda at WOT。BIN偏移0x1431B7。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x343EE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Lambda（外部参考）</units>
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/42.67">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1431B1" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（×64，已核实）</units>
+      <indexcount>6</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1431B7" mmedelementsizebits="8" mmedrowcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Lambda（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.500000</min>
+      <max>1.300000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x70EF" flags="0x30">
+    <title>标称充气量计算 [140AA8]</title>
+    <description>原定义：Map for calculation of nominal charge。BIN偏移0x140AA8。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x140A88" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>16</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/4">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x140A6C" mmedelementsizebits="16" mmedcolcount="14" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Acc（外部参考）</units>
+      <indexcount>14</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/40.96">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x140AA8" mmedelementsizebits="16" mmedrowcount="14" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>130.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/42.67">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1E3E" flags="0x30">
+    <title>部分负荷目标Lambda [1428FF]</title>
+    <description>原定义：Target Lambda at partial load。BIN偏移0x1428FF。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1428EF" mmedelementsizebits="8" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% Air（外部参考）</units>
+      <indexcount>16</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.75">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1428E3" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>12</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*60">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1428FF" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Lambda（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.500000</min>
+      <max>1.300000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x21CD" flags="0x30">
+    <title>暖机Lambda修正 [1430BE]</title>
+    <description>原定义：Lambda during warm up by engine and coolant temperature。BIN偏移0x1430BE。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1448D5" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C engine（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="(x*0.75)-48">
+        <VAR id="x" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1448C9" mmedelementsizebits="8" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C coolant（外部参考）</units>
+      <indexcount>12</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="(x*0.75)-48">
+        <VAR id="x" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x1430BE" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Lambda（外部参考）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.500000</min>
+      <max>1.300000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/128">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x699E" flags="0x30">
+    <title>喷油修正倍率1 [143616]</title>
+    <description>喷油修正倍率：数值1.00=不修正。C版曾在8000rpm以上最小喷油量列改为1.30/1.15，当前程序为原厂。 ｜ 原说明：原定义：Injection correction factor by effective injection time 1。BIN偏移0x143616。Verified限定静态：B5384→FD2BE，表值为Q15倍率；使能40008B37，第二表还受40008B05门控。喷油身份和物理时间Candidate。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="18" />
+    <CATEGORYMEM index="2" category="19" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1435F6" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>ms（外部参考）</units>
+      <indexcount>16</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/250">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x1435E6" mmedelementsizebits="8" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（×64，已核实）</units>
+      <indexcount>16</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x143616" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>倍率（Q15）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.500000</min>
+      <max>1.500000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/32768">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2642" flags="0x30">
+    <title>喷油修正倍率2 [143848]</title>
+    <description>第二张喷油修正倍率，原厂全部1.00。 ｜ 原说明：原定义：Injection correction factor by effective injection time 2。BIN偏移0x143848。Verified限定静态：B5384→FD2BE，表值为Q15倍率；使能40008B37，第二表还受40008B05门控。喷油身份和物理时间Candidate。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="18" />
+    <CATEGORYMEM index="2" category="19" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x143828" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>ms（外部参考）</units>
+      <indexcount>16</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X/250">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x143818" mmedelementsizebits="8" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（×64，已核实）</units>
+      <indexcount>16</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*64">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x143848" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>倍率（Q15）</units>
+      <decimalpl>2</decimalpl>
+      <min>0.500000</min>
+      <max>1.500000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X/32768">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x3A3E">
+    <title>燃烧Lambda界限 [1431CF]</title>
+    <description>原定义：Lambda Limit for combustion。BIN偏移0x1431CF。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="1" />
+    <CATEGORYMEM index="1" category="2" />
+    <EMBEDDEDDATA mmedaddress="0x1431CF" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Lambda（外部参考）</units>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X/128">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x2BB8" flags="0x30">
+    <title>温度相关怠速目标1 [145090]</title>
+    <description>原定义：Idle engine speed by engine temperature 1。BIN偏移0x145090。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.00" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x14508A" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C（外部参考）</units>
+      <indexcount>6</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="(x*0.75)-48">
+        <VAR id="x" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x145090" mmedelementsizebits="8" mmedrowcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>2500.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*10">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x5594" flags="0x30">
+    <title>温度相关怠速目标2 [1450B1]</title>
+    <description>原定义：Idle engine speed by engine temperature 2。BIN偏移0x1450B1。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0.00" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1450AB" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C（外部参考）</units>
+      <indexcount>6</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="(x*0.75)-48">
+        <VAR id="x" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1450B1" mmedelementsizebits="8" mmedrowcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM（外部参考）</units>
+      <decimalpl>0</decimalpl>
+      <min>0.000000</min>
+      <max>2500.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*10">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x514D">
+    <title>转速限制值 [14340A]</title>
+    <description>限转转速：原码/4 = rpm，原厂 42000 = 10500rpm。转速严格大于此值并连续确认（见限转确认次数）后断油，一回落立即恢复。本次未改。 ｜ 原定义：RPM Limiter。BIN偏移0x14340A。外部定义；本轮未新增消费者证据。显示换算保留原文件参考值，不表示已确认物理量。未知轴不能当作真实转速、负荷或时间。静态证据不等于安全调校或实车验证；不含自动Repair。</description>
+    <CATEGORYMEM index="0" category="11" />
+    <CATEGORYMEM index="1" category="12" />
+    <EMBEDDEDDATA mmedaddress="0x14340A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>RPM（外部参考）</units>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X/4">
+      <VAR id="X" />
+    </MATH>
+    <CATEGORYMEM index="9" category="19" />
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x7100">
+    <title>收油断油门限 [14341F]</title>
+    <description>原厂38；255=收油不断油（当前程序为255）。B4184 收油请求的进入条件之一，全程序只有两处读取。开关量，中间值只会让断油随进气温度变化，不会“断一半”。</description>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedaddress="0x14341F" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>码值</units>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x7101">
+    <title>限转确认次数 [14342E]</title>
+    <description>原厂2：转速连续第3次检测超过限转值才断油。数值越大，空轰时冲过限转越多。</description>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedaddress="0x14342E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>次</units>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x7102">
+    <title>喷油量下限·稳态 [143A7A]</title>
+    <description>原厂78。喷油修正倍率乘完之后再卡这个下限（离线模拟已证实）。全工况生效，抬高会让怠速和小油门变浓。</description>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedaddress="0x143A7A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>内部单位</units>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x7103">
+    <title>喷油量下限·快速收油瞬间 [143A7C]</title>
+    <description>原厂78。某输入信号相对其滤波值快速下降（&lt; -8）时改用此下限，很像收油瞬间。只影响收油后一小段时间。</description>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedaddress="0x143A7C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>内部单位</units>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x7104">
+    <title>闭油门点火下限 [1441E2]</title>
+    <description>原厂原码-12 = -9°。闭油门点火曲线再往晚推也会被限在这里。</description>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1441E2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg</units>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.75">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x7105">
+    <title>收油请求时点火目标 [1441E5]</title>
+    <description>原厂原码-4 = -3°。原厂收油断油期间用这个固定点火角，不查任何点火表。</description>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1441E5" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg</units>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.75">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+</XDFFORMAT>

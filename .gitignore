@@ -1,0 +1,20 @@
+# 第三方/编译产物，不入库
+*.exe
+*.dll
+__pycache__/
+*.pyc
+
+# 运行时数据
+03_读写软件/程序文件/output/
+03_读写软件/程序文件/analysis/
+03_读写软件/程序文件/logs/
+03_读写软件/程序文件/portable-checks/
+03_读写软件/程序文件/portable-location.txt
+*.tmp
+
+# 个人 ECU 备份与改动文件（已测试程序除外）
+04_新ECU备份/*
+!04_新ECU备份/说明.txt
+*.bin
+*.bin.json
+!18款NK250已测试程序/*.bin
