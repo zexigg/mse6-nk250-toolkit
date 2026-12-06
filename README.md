@@ -17,7 +17,7 @@
 ├─ 启动读写软件.cmd / 检查运行环境.cmd / 检查软件完整性.cmd / 打开使用教程.cmd
 ├─ 01_运行环境安装包/      ← 自行下载 .NET Framework 4.8（见该目录 README）
 ├─ 02_SM2驱动安装包/       ← 自行下载 Scanmatik 2.21.22 驱动
-├─ 03_读写软件/程序文件/    ← 放入 Mse6Reader-0.8.6.exe；Start-Mse6Reader.exe 由 src 编译
+├─ 03_读写软件/程序文件/    ← Mse6Reader-0.8.6.exe 读写主程序 + Start-Mse6Reader.exe 启动器
 ├─ 04_新ECU备份/           ← 存放你自己 ECU 的读取备份（已 gitignore）
 ├─ 05_说明与校验/          ← SHA256SUMS、安装包来源与签名
 ├─ 06_软件使用教程/         ← HTML / TXT 教程、快速操作卡
@@ -30,8 +30,8 @@
 ## 快速开始（Windows 10/11）
 
 1. 下载本仓库（Code → Download ZIP）并解压到可写目录。
-2. 按 [`THIRD_PARTY.md`](THIRD_PARTY.md) 准备三个外部文件：.NET Framework 4.8、Scanmatik 驱动、`Mse6Reader-0.8.6.exe`（SHA256 必须为 `59b49b19…789e`，见 `05_说明与校验/SHA256SUMS.txt`）。
-3. 双击 `src\build.cmd` 编译启动器（使用系统自带 csc，无需 Visual Studio）。
+2. 从 [Releases](../../releases) 下载 .NET Framework 4.8 和 Scanmatik 驱动安装包，分别放进 `01_运行环境安装包`、`02_SM2驱动安装包`（也可按 [`THIRD_PARTY.md`](THIRD_PARTY.md) 去官网下载）。
+3. 读写主程序 `Mse6Reader-0.8.6.exe` 和启动器 `Start-Mse6Reader.exe` 已在 `03_读写软件/程序文件` 中；想自己编译启动器可运行 `src\build.cmd`。
 4. 运行 `检查运行环境.cmd` → `检查软件完整性.cmd` → `启动读写软件.cmd`。
 5. 详细步骤见 `06_软件使用教程/软件使用教程.html`。
 
@@ -53,7 +53,6 @@
 | ⭐ 推荐 | `NK250_收油疯狂放炮_扭矩_OK.bin` | 大油门收油高强度连续放炮 + 扭矩，实测大声放炮 |
 | ✅ | `NK250_只增加扭矩_OK.bin` | 仅加扭矩，不放炮 |
 | ✅ | `NK250_高转速回油连续放炮_扭矩_OK.bin` | 9000rpm 以上收油放炮 + 扭矩 |
-| ⚠️ | `NK250_断油回油稳9千转高强度放炮.bin` | 早期试验，实测不放炮，仅供参考 |
 
 每个文件的详细改动、SHA256 和注意事项见 [`18款NK250已测试程序/README.md`](18款NK250已测试程序/README.md)。
 
@@ -61,4 +60,4 @@
 
 ## 许可证
 
-本仓库中的原创代码、脚本、文档与 XDF 以 [MIT](LICENSE) 许可发布。第三方软件不在本仓库中，也不受此许可约束，见 [`THIRD_PARTY.md`](THIRD_PARTY.md)。
+本仓库中的原创代码、脚本、文档与 XDF 以 [MIT](LICENSE) 许可发布。第三方软件（.NET、Scanmatik、TunerPro）不受此许可约束，见 [`THIRD_PARTY.md`](THIRD_PARTY.md)。

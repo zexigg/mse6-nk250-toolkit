@@ -1,7 +1,7 @@
 e2762a169bb3e09b186bbe544bf1cec0bfd682e869e0d64f5646d77122d7aaac  18款NK250已测试程序/NK250_只增加扭矩_OK.bin
 7aa5ec416fff934fed63a828f5396b23cf32f4997e1c6b0aab0ca60604ced4ad  18款NK250已测试程序/NK250_收油疯狂放炮_扭矩_OK.bin
-fca6be3c2c4786e7d8edd45949df896516a1c3effb571c5b5d966fb76655e545  18款NK250已测试程序/NK250_断油回油稳9千转高强度放炮.bin
 ebdc42d2192652c60c3a70388521f370b2ce6071a2a038a6fc38d2534c7a2931  18款NK250已测试程序/NK250_高转速回油连续放炮_扭矩_OK.bin
-0a3a390c47e639d0f7fc65b21195fee6b7f65b066f80f70c60fab191d14b7e40  01_运行环境安装包/NET_Framework_4.8_离线安装包.exe   (外部文件，不在仓库内)
-1b9ef21bd91feaa9dbf1bfb6ddd109182b554f034591ae60fef129c658ae00ef  02_SM2驱动安装包/Scanmatik_2.21.22_驱动安装.exe   (外部文件，不在仓库内)
-59b49b19efbd0b49e104a04ec5d4c4b89b709889ef6338af0126aa755359789e  03_读写软件/程序文件/Mse6Reader-0.8.6.exe   (外部文件，不在仓库内)
+0a3a390c47e639d0f7fc65b21195fee6b7f65b066f80f70c60fab191d14b7e40  01_运行环境安装包/NET_Framework_4.8_离线安装包.exe   (Releases 附件)
+1b9ef21bd91feaa9dbf1bfb6ddd109182b554f034591ae60fef129c658ae00ef  02_SM2驱动安装包/Scanmatik_2.21.22_驱动安装.exe   (Releases 附件)
+59b49b19efbd0b49e104a04ec5d4c4b89b709889ef6338af0126aa755359789e  03_读写软件/程序文件/Mse6Reader-0.8.6.exe
+ca9bf3b830fe4093b30384395182bf853e8b77b5261153d00e65f1f1bea1811e  03_读写软件/程序文件/Start-Mse6Reader.exe
